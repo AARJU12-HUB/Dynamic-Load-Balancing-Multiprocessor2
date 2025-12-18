@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Load Balancing — Multiprocessor Systems</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Dynamic Load Balancing</h1>
+      <p class="subtitle">Multiprocessor Systems — Interactive Simulator</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card control">
+      <h2>Simulation Controls</h2>
+
+      <label>Number of processors:
+        <input id="numProc" type="number" value="4" min="1" max="32">
+      </label>
+
+      <label>Number of tasks:
+        <input id="numTasks" type="number" value="12" min="1" max="200">
+      </label>
+
+      <label>Threshold (max allowed load diff):
+        <input id="threshold" type="number" value="10" min="0" max="100">
+      </label>
+
+      <div class="row">
+        <button id="generateBtn">Generate Random Tasks</button>
+        <button id="runBtn" class="primary">Run Balancer</button>
+      </div>
+
+      <h3>Optional: Manual task list (comma separated bursts)</h3>
+      <textarea id="manualTasks" placeholder="e.g. 12,7,5,20"></textarea>
+      <small class="muted">If manual list is present, it overrides random generation.</small>
+
+      <hr>
+      <h3>Export</h3>
+      <button id="copyCpp">Copy C++ Code</button>
+      <button id="downloadReport">Download Report (TXT)</button>
+    </section>
+
+    <section class="card vis">
+      <h2>Visualizations</h2>
+      <div class="charts">
+        <div class="chart-block">
+          <h3>Initial Load</h3>
+          <canvas id="initialCanvas" width="420" height="260"></canvas>
+        </div>
+        <div class="chart-block">
+          <h3>Final Load</h3>
+          <canvas id="finalCanvas" width="420" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="tables">
+        <div>
+          <h4>Processor Loads — Before</h4>
+          <pre id="beforeTable" class="tablebox"></pre>
+        </div>
+        <div>
+          <h4>Processor Loads — After</h4>
+          <pre id="afterTable" class="tablebox"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card log">
+      <h2>Migration Log</h2>
+      <div id="logBox" class="logbox"></div>
+      <div class="metrics">
+        <div><strong>Total Migrations:</strong> <span id="migrations">0</span></div>
+        <div><strong>Initial Load Variance:</strong> <span id="initVar">0</span></div>
+        <div><strong>Final Load Variance:</strong> <span id="finalVar">0</span></div>
+      </div>
+    </section>
+
+    <section class="card code">
+      <h2>C++ Core Code (Snapshot)</h2>
+      <pre id="cppCode" class="codebox"></pre>
+      <small class="muted">Use this in your report / GitHub. Click <strong>Copy C++ Code</strong> to copy to clipboard.</small>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Prepared for CSE316 — Dynamic Load Balancing Simulator</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

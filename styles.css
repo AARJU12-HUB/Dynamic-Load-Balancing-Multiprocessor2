@@ -1,0 +1,41 @@
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --accent:#246bff; --muted:#6b7280; --txt:#0b1220;
+  --pad:16px; --radius:12px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:20px auto;padding:12px}
+.site-header{background:linear-gradient(90deg, rgba(36,107,255,0.08), rgba(36,107,255,0.03));padding:18px;border-radius:10px}
+.site-header h1{margin:0;font-size:22px}
+.subtitle{color:var(--muted);margin:6px 0 0}
+
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:16px}
+.card{background:var(--card);padding:var(--pad);border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.control label{display:block;margin:10px 0;font-weight:600}
+.control input[type="number"], .control textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefb;margin-top:6px}
+.control textarea{height:70px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px}
+button{padding:8px 12px;border-radius:8px;border:0;background:#eef3ff;color:var(--accent);font-weight:700;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+.muted{color:var(--muted);font-size:13px}
+
+.vis .charts{display:flex;gap:10px;flex-wrap:wrap}
+.chart-block{flex:1;min-width:260px}
+canvas{background:#fff;border-radius:8px;border:1px solid #eef2f7;display:block;margin-bottom:8px}
+.tables{display:flex;gap:10px}
+.tablebox{background:#0b1220;color:#dbeafe;padding:8px;border-radius:8px;overflow:auto;max-height:160px}
+
+.logbox{background:#0b1220;color:#dbeafe;padding:10px;border-radius:8px;overflow:auto;max-height:220px}
+.metrics{display:flex;gap:12px;margin-top:10px}
+.metrics div{background:#f8fafc;padding:8px;border-radius:8px;font-weight:600}
+
+.codebox{background:#0f1720;color:#dbeafe;padding:12px;border-radius:8px;overflow:auto;max-height:300px}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr; padding-bottom:30px}
+  .tables{flex-direction:column}
+  .metrics{flex-direction:column}
+}
+
+
+
